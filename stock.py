@@ -54,3 +54,12 @@ def edit_product(name, new_name):
             p["name"] = new_name
             return "Product updated"
     return "Product not found"
+
+def delete_product(name, confirm=True):
+    if not confirm:
+        return "Deletion cancelled"
+    for p in products:
+        if p["name"] == name:
+            products.remove(p)
+            return "Product deleted"
+    return "Product not found"
