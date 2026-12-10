@@ -39,3 +39,9 @@ def remove_stock(name, qty):
             p["stock"] -= qty
             return p["stock"]
     return "Product not found"
+
+SESSION = {"user": None}
+
+def logout():
+    SESSION["user"] = None
+    return "Redirect to login page"
