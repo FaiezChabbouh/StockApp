@@ -30,3 +30,12 @@ def view_stock(name):
                 return "Out of stock"
             return p["stock"], p["threshold"]
     return "Product not found"
+
+def remove_stock(name, qty):
+    for p in products:
+        if p["name"] == name:
+            if qty > p["stock"]:
+                return "Refused: not enough stock"
+            p["stock"] -= qty
+            return p["stock"]
+    return "Product not found"
