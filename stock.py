@@ -63,3 +63,7 @@ def delete_product(name, confirm=True):
             products.remove(p)
             return "Product deleted"
     return "Product not found"
+
+def search_product(query):
+    results = [p["name"] for p in products if query.lower() in p["name"].lower()]
+    return results if results else "No result"
