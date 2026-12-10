@@ -45,3 +45,12 @@ SESSION = {"user": None}
 def logout():
     SESSION["user"] = None
     return "Redirect to login page"
+
+def edit_product(name, new_name):
+    if not new_name:
+        return "Error: name required"
+    for p in products:
+        if p["name"] == name:
+            p["name"] = new_name
+            return "Product updated"
+    return "Product not found"
