@@ -67,3 +67,6 @@ def delete_product(name, confirm=True):
 def search_product(query):
     results = [p["name"] for p in products if query.lower() in p["name"].lower()]
     return results if results else "No result"
+
+def low_stock():
+    return [p["name"] for p in products if p["stock"] <= p["threshold"]]
