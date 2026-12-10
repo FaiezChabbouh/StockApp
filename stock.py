@@ -22,3 +22,11 @@ def list_products():
     if not products:
         return "No products"
     return [f'{p["name"]}: {p["stock"]}' for p in products]
+
+def view_stock(name):
+    for p in products:
+        if p["name"] == name:
+            if p["stock"] == 0:
+                return "Out of stock"
+            return p["stock"], p["threshold"]
+    return "Product not found"
