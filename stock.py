@@ -9,3 +9,11 @@ def login(username, password):
     if USERS.get(username) == password:
         return "OK"
     return "Invalid credentials"
+
+def add_product(name, stock, threshold):
+    if not name:
+        return "Error: name required"
+    if stock < 0:
+        return "Error: stock cannot be negative"
+    products.append({"name": name, "stock": stock, "threshold": threshold})
+    return "Product added"
