@@ -17,3 +17,8 @@ def add_product(name, stock, threshold):
         return "Error: stock cannot be negative"
     products.append({"name": name, "stock": stock, "threshold": threshold})
     return "Product added"
+
+def list_products():
+    if not products:
+        return "No products"
+    return [f'{p["name"]}: {p["stock"]}' for p in products]
